@@ -135,6 +135,21 @@ def test_class_synonym(tmpdir, ufo_module):
     """)
 
 
+def test_class_with_glyph_range(tmpdir, ufo_module):
+    ufo = ufo_module.Font()
+    for name in ("a", "b", "c", "f_i", "zero"):
+        ufo.newGlyph(name)
+    ufo.features.text = dedent("""\
+        @lc = [ zero a - c f_i
+        ];
+    """)
+
+    font, rtufo = roundtrip(ufo, tmpdir, ufo_module)
+
+    assert font.classes["lc"].code == "zero a - c f_i"
+    assert rtufo.features.text == ufo.features.text
+
+
 def test_feature_names(tmpdir, ufo_module):
     ufo = ufo_module.Font()
     ufo.features.text = dedent("""\

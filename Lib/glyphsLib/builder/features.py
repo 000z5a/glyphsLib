@@ -789,8 +789,12 @@ class FeatureFileProcessor:
                                 # FIXME: (jany) why not always the same type?
                                 elements.append("@" + glyph.name)
                             except AttributeError:
-                                # Glyph name
-                                elements.append(glyph)
+                                if isinstance(glyph, tuple):
+                                    # Glyph range: (first, last)
+                                    elements.append(" - ".join(glyph))
+                                else:
+                                    # Glyph name
+                                    elements.append(glyph)
             else:
                 elements = st.glyphSet()
         except AttributeError:
